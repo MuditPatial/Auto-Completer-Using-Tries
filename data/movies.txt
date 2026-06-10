@@ -1,0 +1,634 @@
+# The Dark Knight
+Action · 2008
+# Inception
+Sci-Fi · 2010
+# Interstellar
+Sci-Fi · 2014
+# The Avengers
+Action · 2012
+# Avengers Endgame
+Action · 2019
+# Avengers Infinity War
+Action · 2018
+# Iron Man
+Action · 2008
+# Iron Man 2
+Action · 2010
+# Iron Man 3
+Action · 2013
+# Thor
+Action · 2011
+# Thor Ragnarok
+Action · 2017
+# Thor Love and Thunder
+Action · 2022
+# Captain America The First Avenger
+Action · 2011
+# Captain America Civil War
+Action · 2016
+# Black Panther
+Action · 2018
+# Black Panther Wakanda Forever
+Action · 2022
+# Spider-Man Homecoming
+Action · 2017
+# Spider-Man Far From Home
+Action · 2019
+# Spider-Man No Way Home
+Action · 2021
+# Doctor Strange
+Action · 2016
+# Doctor Strange Multiverse of Madness
+Action · 2022
+# Guardians of the Galaxy
+Action · 2014
+# Ant-Man
+Action · 2015
+# Black Widow
+Action · 2021
+# Shang-Chi
+Action · 2021
+# Batman Begins
+Action · 2005
+# The Dark Knight Rises
+Action · 2012
+# Superman
+Action · 1978
+# Wonder Woman
+Action · 2017
+# Aquaman
+Action · 2018
+# The Matrix
+Sci-Fi · 1999
+# The Matrix Reloaded
+Sci-Fi · 2003
+# The Matrix Resurrections
+Sci-Fi · 2021
+# John Wick
+Action · 2014
+# John Wick Chapter 2
+Action · 2017
+# John Wick Chapter 3
+Action · 2019
+# John Wick Chapter 4
+Action · 2023
+# Mission Impossible
+Action · 1996
+# Mission Impossible Fallout
+Action · 2018
+# Mission Impossible Dead Reckoning
+Action · 2023
+# Top Gun Maverick
+Action · 2022
+# Mad Max Fury Road
+Action · 2015
+# Die Hard
+Action · 1988
+# Fast and Furious
+Action · 2001
+# Transformers
+Action · 2007
+# James Bond Casino Royale
+Action · 2006
+# James Bond Skyfall
+Action · 2012
+# James Bond No Time to Die
+Action · 2021
+# Gladiator
+Action · 2000
+# Braveheart
+Action · 1995
+# 300
+Action · 2006
+# Deadpool
+Action · 2016
+# Deadpool and Wolverine
+Action · 2024
+# Logan
+Action · 2017
+# The Godfather
+Drama · 1972
+# The Godfather Part 2
+Drama · 1974
+# The Shawshank Redemption
+Drama · 1994
+# Schindler's List
+Drama · 1993
+# Forrest Gump
+Drama · 1994
+# A Beautiful Mind
+Drama · 2001
+# Good Will Hunting
+Drama · 1997
+# The Pursuit of Happyness
+Drama · 2006
+# Cast Away
+Drama · 2000
+# Rain Man
+Drama · 1988
+# Philadelphia
+Drama · 1993
+# Manchester by the Sea
+Drama · 2016
+# Moonlight
+Drama · 2016
+# Spotlight
+Drama · 2015
+# The Revenant
+Drama · 2015
+# 12 Years a Slave
+Drama · 2013
+# Birdman
+Drama · 2014
+# American Beauty
+Drama · 1999
+# Million Dollar Baby
+Drama · 2004
+# Crash
+Drama · 2004
+# Green Book
+Drama · 2018
+# Bohemian Rhapsody
+Drama · 2018
+# Rocketman
+Drama · 2019
+# The Theory of Everything
+Drama · 2014
+# The Imitation Game
+Drama · 2014
+# Darkest Hour
+Drama · 2017
+# Lincoln
+Drama · 2012
+# Gandhi
+Drama · 1982
+# Lawrence of Arabia
+Drama · 1962
+# Casablanca
+Drama · 1942
+# Avatar
+Sci-Fi · 2009
+# Avatar The Way of Water
+Sci-Fi · 2022
+# Star Wars A New Hope
+Sci-Fi · 1977
+# Star Wars The Empire Strikes Back
+Sci-Fi · 1980
+# Star Wars Return of the Jedi
+Sci-Fi · 1983
+# Star Wars The Force Awakens
+Sci-Fi · 2015
+# Star Wars The Last Jedi
+Sci-Fi · 2017
+# Star Wars Rise of Skywalker
+Sci-Fi · 2019
+# Dune
+Sci-Fi · 2021
+# Dune Part Two
+Sci-Fi · 2024
+# Arrival
+Sci-Fi · 2016
+# Ex Machina
+Sci-Fi · 2014
+# The Martian
+Sci-Fi · 2015
+# Gravity
+Sci-Fi · 2013
+# Blade Runner 2049
+Sci-Fi · 2017
+# 2001 A Space Odyssey
+Sci-Fi · 1968
+# Jurassic Park
+Sci-Fi · 1993
+# E.T. the Extra-Terrestrial
+Sci-Fi · 1982
+# Close Encounters of the Third Kind
+Sci-Fi · 1977
+# The Terminator
+Sci-Fi · 1984
+# Terminator 2 Judgment Day
+Sci-Fi · 1991
+# Contact
+Sci-Fi · 1997
+# Elysium
+Sci-Fi · 2013
+# Prometheus
+Sci-Fi · 2012
+# Aliens
+Sci-Fi · 1986
+# Predator
+Action · 1987
+# RoboCop
+Sci-Fi · 1987
+# WALL-E
+Animation · 2008
+# Toy Story
+Animation · 1995
+# Toy Story 2
+Animation · 1999
+# Toy Story 3
+Animation · 2010
+# Toy Story 4
+Animation · 2019
+# The Lion King
+Animation · 1994
+# The Lion King
+Animation · 2019
+# Finding Nemo
+Animation · 2003
+# Finding Dory
+Animation · 2016
+# Up
+Animation · 2009
+# Inside Out
+Animation · 2015
+# Inside Out 2
+Animation · 2024
+# Soul
+Animation · 2020
+# Coco
+Animation · 2017
+# Moana
+Animation · 2016
+# Frozen
+Animation · 2013
+# Frozen 2
+Animation · 2019
+# Tangled
+Animation · 2010
+# Ratatouille
+Animation · 2007
+# The Incredibles
+Animation · 2004
+# Brave
+Animation · 2012
+# Encanto
+Animation · 2021
+# Turning Red
+Animation · 2022
+# Elemental
+Animation · 2023
+# Shrek
+Animation · 2001
+# Shrek 2
+Animation · 2004
+# Spirited Away
+Animation · 2001
+# Your Name
+Animation · 2016
+# Princess Mononoke
+Animation · 1997
+# My Neighbor Totoro
+Animation · 1988
+# Howl's Moving Castle
+Animation · 2004
+# The Secret of Kells
+Animation · 2009
+# Spider-Man Into the Spider-Verse
+Animation · 2018
+# Spider-Man Across the Spider-Verse
+Animation · 2023
+# The Mitchells vs the Machines
+Animation · 2021
+# Klaus
+Animation · 2019
+# Wolfwalkers
+Animation · 2020
+# The Silence of the Lambs
+Thriller · 1991
+# Se7en
+Thriller · 1995
+# Gone Girl
+Thriller · 2014
+# Shutter Island
+Thriller · 2010
+# Zodiac
+Thriller · 2007
+# Prisoners
+Thriller · 2013
+# Memento
+Thriller · 2000
+# The Usual Suspects
+Thriller · 1995
+# Fight Club
+Thriller · 1999
+# No Country for Old Men
+Thriller · 2007
+# Parasite
+Thriller · 2019
+# Oldboy
+Thriller · 2003
+# Get Out
+Thriller · 2017
+# Knives Out
+Thriller · 2019
+# Glass Onion
+Thriller · 2022
+# The Girl with the Dragon Tattoo
+Thriller · 2011
+# Mystic River
+Thriller · 2003
+# Primal Fear
+Thriller · 1996
+# American Psycho
+Thriller · 2000
+# Black Swan
+Thriller · 2010
+# Nightcrawler
+Thriller · 2014
+# Whiplash
+Thriller · 2014
+# Hereditary
+Horror · 2018
+# A Quiet Place
+Horror · 2018
+# A Quiet Place Part II
+Horror · 2021
+# The Shining
+Horror · 1980
+# Midsommar
+Horror · 2019
+# It
+Horror · 2017
+# It Chapter Two
+Horror · 2019
+# The Conjuring
+Horror · 2013
+# The Conjuring 2
+Horror · 2016
+# Annabelle
+Horror · 2014
+# Saw
+Horror · 2004
+# Halloween
+Horror · 1978
+# Psycho
+Horror · 1960
+# The Exorcist
+Horror · 1973
+# Rosemary's Baby
+Horror · 1968
+# Get Out
+Horror · 2017
+# Us
+Horror · 2019
+# Nope
+Horror · 2022
+# Men
+Horror · 2022
+# Talk to Me
+Horror · 2023
+# The Boogeyman
+Horror · 2023
+# Insidious
+Horror · 2010
+# The Home Alone
+Comedy · 1990
+# The Hangover
+Comedy · 2009
+# Superbad
+Comedy · 2007
+# Anchorman
+Comedy · 2004
+# Dumb and Dumber
+Comedy · 1994
+# Groundhog Day
+Comedy · 1993
+# Ferris Bueller's Day Off
+Comedy · 1986
+# The Grand Budapest Hotel
+Comedy · 2014
+# Knives Out
+Comedy · 2019
+# Game Night
+Comedy · 2018
+# Bridesmaids
+Comedy · 2011
+# The Proposal
+Comedy · 2009
+# Crazy Rich Asians
+Comedy · 2018
+# Wedding Crashers
+Comedy · 2005
+# Four Weddings and a Funeral
+Comedy · 1994
+# Notting Hill
+Romance · 1999
+# Pretty Woman
+Romance · 1990
+# The Notebook
+Romance · 2004
+# La La Land
+Romance · 2016
+# Titanic
+Romance · 1997
+# Atonement
+Romance · 2007
+# Pride and Prejudice
+Romance · 2005
+# Sense and Sensibility
+Romance · 1995
+# Before Sunrise
+Romance · 1995
+# Before Sunset
+Romance · 2004
+# Before Midnight
+Romance · 2013
+# About Time
+Romance · 2013
+# Eternal Sunshine of the Spotless Mind
+Romance · 2004
+# Her
+Romance · 2013
+# Dilwale Dulhania Le Jayenge
+Bollywood · 1995
+# Sholay
+Bollywood · 1975
+# Mughal-E-Azam
+Bollywood · 1960
+# Dil Chahta Hai
+Bollywood · 2001
+# Lagaan
+Bollywood · 2001
+# Taare Zameen Par
+Bollywood · 2007
+# 3 Idiots
+Bollywood · 2009
+# Dangal
+Bollywood · 2016
+# PK
+Bollywood · 2014
+# Bajrangi Bhaijaan
+Bollywood · 2015
+# Kabhi Khushi Kabhie Gham
+Bollywood · 2001
+# Kuch Kuch Hota Hai
+Bollywood · 1998
+# Kal Ho Naa Ho
+Bollywood · 2003
+# Jab We Met
+Bollywood · 2007
+# Queen
+Bollywood · 2013
+# Zindagi Na Milegi Dobara
+Bollywood · 2011
+# Gully Boy
+Bollywood · 2019
+# Andhadhun
+Bollywood · 2018
+# Article 15
+Bollywood · 2019
+# Thappad
+Bollywood · 2020
+# Piku
+Bollywood · 2015
+# Masaan
+Bollywood · 2015
+# Gangs of Wasseypur
+Bollywood · 2012
+# Dev D
+Bollywood · 2009
+# Kahaani
+Bollywood · 2012
+# Talaash
+Bollywood · 2012
+# Highway
+Bollywood · 2014
+# Airlift
+Bollywood · 2016
+# Shershaah
+Bollywood · 2021
+# Sardar Udham
+Bollywood · 2021
+# Sooryavanshi
+Bollywood · 2021
+# Pushpa The Rise
+Bollywood · 2021
+# KGF Chapter 1
+Bollywood · 2018
+# KGF Chapter 2
+Bollywood · 2022
+# Bahubali The Beginning
+Bollywood · 2015
+# Bahubali The Conclusion
+Bollywood · 2017
+# RRR
+Bollywood · 2022
+# Kantara
+Bollywood · 2022
+# Kalki 2898 AD
+Bollywood · 2024
+# Animal
+Bollywood · 2023
+# Jawan
+Bollywood · 2023
+# Pathaan
+Bollywood · 2023
+# Dunki
+Bollywood · 2023
+# Fighter
+Bollywood · 2024
+# Singham Returns
+Bollywood · 2024
+# Stree
+Bollywood · 2018
+# Stree 2
+Bollywood · 2024
+# Bhediya
+Bollywood · 2022
+# Bhool Bhulaiyaa 2
+Bollywood · 2022
+# Brahmastra Part One Shiva
+Bollywood · 2022
+# Drishyam 2
+Bollywood · 2022
+# The Kashmir Files
+Bollywood · 2022
+# The Kerala Story
+Bollywood · 2023
+# 12th Fail
+Bollywood · 2023
+# Sam Bahadur
+Bollywood · 2023
+# Munjya
+Bollywood · 2024
+# Amar Singh Chamkila
+Bollywood · 2024
+# Do Aur Do Pyaar
+Bollywood · 2024
+# Crew
+Bollywood · 2024
+# Maidaan
+Bollywood · 2024
+# The Lunchbox
+Bollywood · 2013
+# Udaan
+Bollywood · 2010
+# Lootera
+Bollywood · 2013
+# Haider
+Bollywood · 2014
+# Ugly
+Bollywood · 2013
+# Badlapur
+Bollywood · 2015
+# NH10
+Bollywood · 2015
+# Dil Dhadakne Do
+Bollywood · 2015
+# Kapoor and Sons
+Bollywood · 2016
+# Ae Dil Hai Mushkil
+Bollywood · 2016
+# Raazi
+Bollywood · 2018
+# Uri The Surgical Strike
+Bollywood · 2019
+# Super 30
+Bollywood · 2019
+# Chhichhore
+Bollywood · 2019
+# Bala
+Bollywood · 2019
+# Chhapaak
+Bollywood · 2020
+# Gulabo Sitabo
+Bollywood · 2020
+# Dil Bechara
+Bollywood · 2020
+# Ludo
+Bollywood · 2020
+# Atrangi Re
+Bollywood · 2021
+# Haseen Dillruba
+Bollywood · 2021
+# Shiddat
+Bollywood · 2021
+# Meenakshi Sundareshwar
+Bollywood · 2021
+# Gehraiyaan
+Bollywood · 2022
+# Jugjugg Jeeyo
+Bollywood · 2022
+# Good Luck Jerry
+Bollywood · 2022
+# Darlings
+Bollywood · 2022
+# Dobaaraa
+Bollywood · 2022
+# Dhak Dhak
+Bollywood · 2023
+# Rocky Aur Rani Kii Prem Kahaani
+Bollywood · 2023
+# Dream Girl 2
+Bollywood · 2023
+# OMG 2
+Bollywood · 2023
+# Thank You for Coming
+Bollywood · 2023
+# Fukrey 3
+Bollywood · 2023
+# Tiger 3
+Bollywood · 2023
+# Salaar
+Bollywood · 2023

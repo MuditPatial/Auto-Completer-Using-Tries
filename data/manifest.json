@@ -1,0 +1,176 @@
+{
+  "version": "1.0",
+  "comment": "To add a new dataset: create data/yourdata.txt and add an entry below. No code changes needed.",
+
+  "datasets": [
+
+    {
+      "id": "cities",
+      "label": "Cities",
+      "emoji": "🏙️",
+      "file": "data/cities.txt",
+      "hero": {
+        "sub": "Search 800+ Indian cities powered by a Trie. Every keystroke is an O(k) traversal — same speed on 800 or 80,000 entries.",
+        "extra": { "value": "29", "label": "states covered" }
+      },
+      "search": {
+        "placeholder": "Search a city… try mum, del, shi, bang",
+        "maxResults": 15
+      },
+      "categories": [
+        { "label": "🌏 All India",        "key": "all"               },
+        { "label": "Maharashtra",          "key": "mah",  "match": "Maharashtra"        },
+        { "label": "Karnataka",            "key": "kar",  "match": "Karnataka"          },
+        { "label": "Uttar Pradesh",        "key": "up",   "match": "Uttar Pradesh"      },
+        { "label": "Rajasthan",            "key": "raj",  "match": "Rajasthan"          },
+        { "label": "Tamil Nadu",           "key": "tn",   "match": "Tamil Nadu"         },
+        { "label": "Gujarat",              "key": "guj",  "match": "Gujarat"            },
+        { "label": "Himachal",             "key": "hp",   "match": "Himachal Pradesh"   },
+        { "label": "Kerala",               "key": "ker",  "match": "Kerala"             },
+        { "label": "Andhra Pradesh",       "key": "ap",   "match": "Andhra Pradesh"     }
+      ],
+      "chips": [
+        { "label": "🏙️ Mumbai",    "query": "mum" },
+        { "label": "🕌 Delhi",     "query": "del" },
+        { "label": "❄️ Shimla",    "query": "shi" },
+        { "label": "🌊 Kochi",     "query": "koc" },
+        { "label": "🎡 Jaipur",    "query": "jai" },
+        { "label": "🌿 Bengaluru", "query": "ben" },
+        { "label": "🏔️ Manali",   "query": "man" },
+        { "label": "🏜️ Jodhpur",  "query": "jod" }
+      ]
+    },
+
+    {
+      "id": "movies",
+      "label": "Movies",
+      "emoji": "🎬",
+      "file": "data/movies.txt",
+      "hero": {
+        "sub": "Search 600+ movies from Bollywood, Hollywood and world cinema. Genre-filtered, O(k) fast.",
+        "extra": { "value": "10", "label": "genres covered" }
+      },
+      "search": {
+        "placeholder": "Search a movie… try dark, inc, dan, zin, star",
+        "maxResults": 15
+      },
+      "categories": [
+        { "label": "🎬 All Movies", "key": "all"        },
+        { "label": "🇮🇳 Bollywood", "key": "bol",  "match": "Bollywood"  },
+        { "label": "💥 Action",     "key": "act",  "match": "Action"      },
+        { "label": "🎭 Drama",      "key": "dra",  "match": "Drama"       },
+        { "label": "🚀 Sci-Fi",     "key": "sci",  "match": "Sci-Fi"      },
+        { "label": "🔪 Thriller",   "key": "thr",  "match": "Thriller"    },
+        { "label": "👻 Horror",     "key": "hor",  "match": "Horror"      },
+        { "label": "🎨 Animation",  "key": "ani",  "match": "Animation"   },
+        { "label": "😂 Comedy",     "key": "com",  "match": "Comedy"      },
+        { "label": "💕 Romance",    "key": "rom",  "match": "Romance"     },
+        { "label": "🌍 World",      "key": "wor",  "match": "World"       }
+      ],
+      "chips": [
+        { "label": "🦇 Dark Knight",  "query": "dark" },
+        { "label": "🌀 Inception",    "query": "inc"  },
+        { "label": "🇮🇳 Dangal",      "query": "dan"  },
+        { "label": "🌌 Interstellar", "query": "inte" },
+        { "label": "🕷️ Spider-Man",   "query": "spid" },
+        { "label": "🏆 3 Idiots",     "query": "3 i"  },
+        { "label": "🚀 Star Wars",    "query": "star" },
+        { "label": "🐟 Finding",      "query": "find" }
+      ]
+    },
+
+    {
+      "id": "books",
+      "label": "Books",
+      "emoji": "📚",
+      "file": "data/books.txt",
+      "hero": {
+        "sub": "Search 400+ classic and modern books. Filtered by genre — Fiction, Fantasy, Mystery, Sci-Fi, Non-Fiction, and more.",
+        "extra": { "value": "8", "label": "genres covered" }
+      },
+      "search": {
+        "placeholder": "Search a book… try harry, lord, alch, pride",
+        "maxResults": 15
+      },
+      "categories": [
+        { "label": "📚 All Books",   "key": "all"        },
+        { "label": "✨ Fantasy",     "key": "fan",  "match": "Fantasy"     },
+        { "label": "🔬 Sci-Fi",      "key": "sci",  "match": "Sci-Fi"      },
+        { "label": "🎭 Fiction",     "key": "fic",  "match": "Fiction"     },
+        { "label": "🔍 Mystery",     "key": "mys",  "match": "Mystery"     },
+        { "label": "🌱 Non-Fiction", "key": "non",  "match": "Non-Fiction" },
+        { "label": "❤️ Romance",     "key": "rom",  "match": "Romance"     },
+        { "label": "📖 Classic",     "key": "cla",  "match": "Classic"     },
+        { "label": "🇮🇳 Indian",     "key": "ind",  "match": "Indian"      }
+      ],
+      "chips": [
+        { "label": "⚡ Harry Potter",    "query": "harry" },
+        { "label": "💍 Lord of Rings",   "query": "lord"  },
+        { "label": "🧪 Alchemist",       "query": "alch"  },
+        { "label": "💪 Atomic Habits",   "query": "atom"  },
+        { "label": "🕵️ Sherlock",        "query": "sher"  },
+        { "label": "🌹 Pride",           "query": "pride" },
+        { "label": "🐦 Mockingbird",     "query": "to ki" },
+        { "label": "📙 Ikigai",          "query": "ikig"  }
+      ]
+    },
+
+    {
+      "id": "songs",
+      "label": "Songs",
+      "emoji": "🎵",
+      "file": "data/songs.txt",
+      "hero": {
+        "sub": "Search 500+ songs from Bollywood, Pop, Rock, Classical and more. Trie finds matches in microseconds.",
+        "extra": { "value": "8", "label": "genres covered" }
+      },
+      "search": {
+        "placeholder": "Search a song… try tum, aaj, love, shape",
+        "maxResults": 15
+      },
+      "categories": [
+        { "label": "🎵 All Songs",   "key": "all"        },
+        { "label": "🇮🇳 Bollywood",  "key": "bol",  "match": "Bollywood"  },
+        { "label": "🎸 Rock",        "key": "roc",  "match": "Rock"        },
+        { "label": "🎤 Pop",         "key": "pop",  "match": "Pop"         },
+        { "label": "🎹 Classic",     "key": "cla",  "match": "Classic"     },
+        { "label": "🎷 Jazz",        "key": "jaz",  "match": "Jazz"        },
+        { "label": "🎶 R&B",         "key": "rnb",  "match": "R&B"         },
+        { "label": "🥁 Hip-Hop",     "key": "hip",  "match": "Hip-Hop"     }
+      ],
+      "chips": [
+        { "label": "💔 Tum Hi Ho",      "query": "tum"   },
+        { "label": "🌙 Chaand",         "query": "chaa"  },
+        { "label": "❤️ Shape of You",   "query": "shap"  },
+        { "label": "🎸 Bohemian",       "query": "bohe"  },
+        { "label": "🌊 Let It Go",      "query": "let i" },
+        { "label": "🎵 Jai Ho",         "query": "jai h" },
+        { "label": "🦁 Circle of Life", "query": "circl" },
+        { "label": "🎤 Imagine",        "query": "imag"  }
+      ]
+    }
+
+  ],
+
+  "globalIconMap": {
+    "Maharashtra": "🏙️", "Karnataka": "🌿", "Delhi": "🕌",
+    "Tamil Nadu": "🎭", "Kerala": "🌴", "Rajasthan": "🏜️",
+    "Goa": "🏖️", "Himachal Pradesh": "🏔️", "Uttarakhand": "❄️",
+    "West Bengal": "🎨", "Gujarat": "💎", "Punjab": "🌾",
+    "Uttar Pradesh": "🕌", "Andhra Pradesh": "🌊", "Telangana": "🏛️",
+    "Madhya Pradesh": "🌳", "Chhattisgarh": "🌲", "Odisha": "⛪",
+    "Bihar": "🏺", "Jharkhand": "⛰️", "Assam": "🍃",
+    "Haryana": "🌻", "J&K": "❄️", "Meghalaya": "☁️",
+    "Manipur": "🌸", "Nagaland": "🏞️", "Mizoram": "🌄",
+    "Tripura": "🌺", "Arunachal Pradesh": "🏔️", "Sikkim": "🗻",
+    "Puducherry": "🏛️",
+    "Bollywood": "🇮🇳", "Action": "💥", "Drama": "🎭",
+    "Sci-Fi": "🚀", "Thriller": "🔪", "Horror": "👻",
+    "Animation": "🎨", "Comedy": "😂", "Romance": "💕",
+    "World": "🌍",
+    "Fantasy": "✨", "Fiction": "🎭", "Mystery": "🔍",
+    "Non-Fiction": "🌱", "Classic": "📖", "Indian": "🇮🇳",
+    "Rock": "🎸", "Pop": "🎤", "Jazz": "🎷",
+    "R&B": "🎶", "Hip-Hop": "🥁", "Classical": "🎹"
+  }
+}

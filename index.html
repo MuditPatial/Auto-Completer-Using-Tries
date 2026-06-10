@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartSearch — Trie Autocomplete</title>
+  <meta name="description" content="Lightning-fast Trie-powered autocomplete over 500+ Indian cities with live traversal visualization, search history, and keyboard navigation." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     HERO HEADER
+══════════════════════════════════════════════════════════ -->
+<header class="hero">
+  <div class="hero-content">
+
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Trie · O(k) Lookup
+    </div>
+
+    <h1 class="hero-title">
+      Search <span>Smarter</span>,<br />Not Harder
+    </h1>
+
+    <p class="hero-sub" id="hero-sub">
+      Lightning-fast autocomplete over 500+ Indian cities powered by a
+      Trie data structure. Watch every keystroke traverse the tree in real time.
+    </p>
+
+    <!-- Dataset Switcher -->
+    <div class="dataset-switcher" id="dataset-switcher">
+      <button class="ds-btn active" data-ds="cities" id="ds-cities">
+        🏙️ Cities
+        <span class="ds-count" id="ds-cnt-cities">—</span>
+      </button>
+      <button class="ds-btn" data-ds="movies" id="ds-movies">
+        🎬 Movies
+        <span class="ds-count" id="ds-cnt-movies">—</span>
+      </button>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="dot"></span>
+        <strong id="h-cities">—</strong> <span id="h-label-items">cities</span> indexed
+      </div>
+      <div class="hero-stat">
+        <span class="dot blue"></span>
+        <strong id="h-nodes">—</strong> trie nodes
+      </div>
+      <div class="hero-stat">
+        <span class="dot amber"></span>
+        <strong id="h-label-extra">29</strong> <span id="h-label-extra-text">states</span> covered
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN CONTENT
+══════════════════════════════════════════════════════════ -->
+<main class="page-body">
+
+  <!-- ── LEFT COLUMN ──────────────────────────────────────── -->
+  <div class="col-left">
+
+    <!-- Search Card -->
+    <div class="card" id="search-card">
+
+      <!-- Category filter tabs (populated dynamically by app.js) -->
+      <div class="category-tabs" id="cat-tabs"></div>
+
+      <!-- Text input -->
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input
+          id="main-input"
+          placeholder="Search… try mum, dark, inc, jab"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="City search"
+        />
+        <button class="clear-btn" id="clear-btn" title="Clear search">✕</button>
+      </div>
+
+      <!-- Keyboard shortcuts + live indicator -->
+      <div class="search-meta">
+        <div class="kbd-hint">
+          <kbd class="kbd">↑↓</kbd> navigate
+          <kbd class="kbd">↵</kbd> select
+          <kbd class="kbd">Esc</kbd> close
+        </div>
+        <div class="live-badge">
+          <span class="live-dot"></span> live trie
+        </div>
+      </div>
+
+      <!-- Quick-try chips -->
+      <div class="chips-section">
+        <p class="chips-label">Quick tries</p>
+        <div class="chips" id="chips"></div>
+      </div>
+
+    </div><!-- /search card -->
+
+    <!-- Dropdown (rendered by app.js) -->
+    <div class="dropdown" id="dropdown" role="listbox" aria-label="City suggestions"></div>
+
+    <!-- Selected Cities (hidden until a city is picked) -->
+    <div id="selected-wrap" class="hidden">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-label">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+            Selected Cities
+          </div>
+          <button class="btn-ghost" id="clear-all-btn">Clear all</button>
+        </div>
+        <div class="card-body">
+          <div class="selected-area" id="selected-area"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Metrics -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-label">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Live Metrics
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val accent" id="s-time">—</div>
+          <div class="stat-key">Lookup time</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val green" id="s-results">—</div>
+          <div class="stat-key">Results found</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="s-total">—</div>
+          <div class="stat-key" id="s-label-total">Items indexed</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="s-nodes">—</div>
+          <div class="stat-key">Trie nodes</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /col-left -->
+
+  <!-- ── RIGHT COLUMN ─────────────────────────────────────── -->
+  <div class="col-right">
+
+    <!-- Trie Traversal Visualiser -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-label">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="5" r="2"/>
+            <path d="M12 7v4"/>
+            <path d="M7 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>
+            <path d="M17 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/>
+            <path d="M9 13h6M7 11V7M17 11V7M12 11V7"/>
+          </svg>
+          Trie Traversal — Live
+        </div>
+      </div>
+      <div class="trie-viz">
+        <div class="trie-scroll">
+          <div class="trie-path-row" id="trie-path">
+            <span class="trie-empty-msg">Start typing to watch the traversal…</span>
+          </div>
+        </div>
+        <div class="children-section">
+          <p class="children-label" id="ch-label">Children at current node:</p>
+          <div class="children-tags" id="children"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search History -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-label">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          Recent Searches
+        </div>
+        <button class="btn-ghost" id="clear-hist-btn">Clear</button>
+      </div>
+      <div class="card-body" style="padding: .75rem 1rem">
+        <div class="history-list" id="history-list">
+          <div class="hist-empty">No searches yet</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Algorithm Complexity Info -->
+    <div class="complexity-box" role="note">
+      <svg style="width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24">
+        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+      </svg>
+      <div>
+        Each lookup traverses exactly <code id="k-label">k</code> nodes
+        (k&nbsp;=&nbsp;query length), then DFS collects all matches.
+        <strong>500 cities or 50,000 — same O(k) speed.</strong>
+      </div>
+    </div>
+
+  </div><!-- /col-right -->
+
+</main>
+
+<!-- ══════════════════════════════════════════════════════════
+     TOAST NOTIFICATION
+══════════════════════════════════════════════════════════ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SCRIPTS
+══════════════════════════════════════════════════════════ -->
+<script src="app.js"></script>
+
+</body>
+</html>

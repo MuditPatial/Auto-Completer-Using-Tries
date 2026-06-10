@@ -1,0 +1,384 @@
+# Mumbai
+Maharashtra
+# Delhi
+Delhi
+# Bengaluru
+Karnataka
+# Hyderabad
+Telangana
+# Ahmedabad
+Gujarat
+# Chennai
+Tamil Nadu
+# Kolkata
+West Bengal
+# Surat
+Gujarat
+# Pune
+Maharashtra
+# Jaipur
+Rajasthan
+# Lucknow
+Uttar Pradesh
+# Kanpur
+Uttar Pradesh
+# Nagpur
+Maharashtra
+# Indore
+Madhya Pradesh
+# Thane
+Maharashtra
+# Bhopal
+Madhya Pradesh
+# Visakhapatnam
+Andhra Pradesh
+# Patna
+Bihar
+# Vadodara
+Gujarat
+# Agra
+Uttar Pradesh
+# Nashik
+Maharashtra
+# Meerut
+Uttar Pradesh
+# Rajkot
+Gujarat
+# Varanasi
+Uttar Pradesh
+# Srinagar
+J&K
+# Aurangabad
+Maharashtra
+# Amritsar
+Punjab
+# Ranchi
+Jharkhand
+# Coimbatore
+Tamil Nadu
+# Jabalpur
+Madhya Pradesh
+# Gwalior
+Madhya Pradesh
+# Vijayawada
+Andhra Pradesh
+# Jodhpur
+Rajasthan
+# Madurai
+Tamil Nadu
+# Raipur
+Chhattisgarh
+# Kota
+Rajasthan
+# Chandigarh
+Punjab
+# Guwahati
+Assam
+# Solapur
+Maharashtra
+# Hubli
+Karnataka
+# Tiruchirappalli
+Tamil Nadu
+# Bareilly
+Uttar Pradesh
+# Mysore
+Karnataka
+# Tiruppur
+Tamil Nadu
+# Gurgaon
+Haryana
+# Aligarh
+Uttar Pradesh
+# Jalandhar
+Punjab
+# Bhubaneswar
+Odisha
+# Salem
+Tamil Nadu
+# Warangal
+Telangana
+# Guntur
+Andhra Pradesh
+# Gorakhpur
+Uttar Pradesh
+# Bikaner
+Rajasthan
+# Noida
+Uttar Pradesh
+# Jamshedpur
+Jharkhand
+# Cuttack
+Odisha
+# Kochi
+Kerala
+# Dehradun
+Uttarakhand
+# Durgapur
+West Bengal
+# Asansol
+West Bengal
+# Kolhapur
+Maharashtra
+# Ajmer
+Rajasthan
+# Jamnagar
+Gujarat
+# Ujjain
+Madhya Pradesh
+# Siliguri
+West Bengal
+# Jhansi
+Uttar Pradesh
+# Jammu
+J&K
+# Mangalore
+Karnataka
+# Erode
+Tamil Nadu
+# Belgaum
+Karnataka
+# Tirunelveli
+Tamil Nadu
+# Gaya
+Bihar
+# Jalgaon
+Maharashtra
+# Udaipur
+Rajasthan
+# Davanagere
+Karnataka
+# Kozhikode
+Kerala
+# Kurnool
+Andhra Pradesh
+# Rajahmundry
+Andhra Pradesh
+# Bokaro
+Jharkhand
+# Bellary
+Karnataka
+# Patiala
+Punjab
+# Bhagalpur
+Bihar
+# Latur
+Maharashtra
+# Rohtak
+Haryana
+# Muzaffarpur
+Bihar
+# Ahmednagar
+Maharashtra
+# Mathura
+Uttar Pradesh
+# Kollam
+Kerala
+# Mandi
+Himachal Pradesh
+# Shimla
+Himachal Pradesh
+# Dharamsala
+Himachal Pradesh
+# Manali
+Himachal Pradesh
+# Solan
+Himachal Pradesh
+# Chamba
+Himachal Pradesh
+# Kullu
+Himachal Pradesh
+# Hamirpur
+Himachal Pradesh
+# Una
+Himachal Pradesh
+# Nahan
+Himachal Pradesh
+# Baddi
+Himachal Pradesh
+# Paonta Sahib
+Himachal Pradesh
+# Sundarnagar
+Himachal Pradesh
+# Kangra
+Himachal Pradesh
+# Narkanda
+Himachal Pradesh
+# Faridabad
+Haryana
+# Ghaziabad
+Uttar Pradesh
+# Ludhiana
+Punjab
+# Navi Mumbai
+Maharashtra
+# Allahabad
+Uttar Pradesh
+# Howrah
+West Bengal
+# Bhilai
+Chhattisgarh
+# Firozabad
+Uttar Pradesh
+# Bhavnagar
+Gujarat
+# Saharanpur
+Uttar Pradesh
+# Malegaon
+Maharashtra
+# Ulhasnagar
+Maharashtra
+# Sangli
+Maharashtra
+# Hassan
+Karnataka
+# Udupi
+Karnataka
+# Gulbarga
+Karnataka
+# Hospet
+Karnataka
+# Bijapur
+Karnataka
+# Mandya
+Karnataka
+# Chikkamagaluru
+Karnataka
+# Kolar
+Karnataka
+# Dharwad
+Karnataka
+# Belagavi
+Karnataka
+# Vijayapura
+Karnataka
+# Karwar
+Karnataka
+# Sirsi
+Karnataka
+# Bhadravati
+Karnataka
+# Tirupati
+Andhra Pradesh
+# Nellore
+Andhra Pradesh
+# Karimnagar
+Telangana
+# Khammam
+Telangana
+# Raichur
+Karnataka
+# Bidar
+Karnataka
+# Kalyan
+Maharashtra
+# Vasai
+Maharashtra
+# Pimpri
+Maharashtra
+# Akola
+Maharashtra
+# Amravati
+Maharashtra
+# Gondia
+Maharashtra
+# Yavatmal
+Maharashtra
+# Wardha
+Maharashtra
+# Ratnagiri
+Maharashtra
+# Panvel
+Maharashtra
+# Bhiwandi
+Maharashtra
+# Gandhinagar
+Gujarat
+# Anand
+Gujarat
+# Nadiad
+Gujarat
+# Mehsana
+Gujarat
+# Morbi
+Gujarat
+# Porbandar
+Gujarat
+# Bhuj
+Gujarat
+# Gandhidham
+Gujarat
+# Dahod
+Gujarat
+# Godhra
+Gujarat
+# Himatnagar
+Gujarat
+# Shillong
+Meghalaya
+# Imphal
+Manipur
+# Kohima
+Nagaland
+# Aizawl
+Mizoram
+# Agartala
+Tripura
+# Itanagar
+Arunachal Pradesh
+# Gangtok
+Sikkim
+# Panaji
+Goa
+# Margao
+Goa
+# Mapusa
+Goa
+# Pondicherry
+Puducherry
+# Rourkela
+Odisha
+# Brahmapur
+Odisha
+# Puri
+Odisha
+# Balasore
+Odisha
+# Darbhanga
+Bihar
+# Hisar
+Haryana
+# Panipat
+Haryana
+# Karnal
+Haryana
+# Bathinda
+Punjab
+# Nanded
+Maharashtra
+# Dhanbad
+Jharkhand
+# Hazaribagh
+Jharkhand
+# Dewas
+Madhya Pradesh
+# Satna
+Madhya Pradesh
+# Rewa
+Madhya Pradesh
+# Sagar
+Madhya Pradesh
+# Bilaspur
+Chhattisgarh
+# Korba
+Chhattisgarh
+# Durg
+Chhattisgarh
+# Thrissur
+Kerala
+# Kannur
+Kerala
+# Palakkad
+Kerala
+# Alappuzha
+Kerala

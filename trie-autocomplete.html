@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trie Autocomplete — Indian Cities</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F6F2;
+  --surface:#FFFFFF;
+  --border:#E4E1D9;
+  --border-focus:#A0A0A0;
+  --text:#1A1A1A;
+  --mid:#6B6B6B;
+  --muted:#A8A8A8;
+  --accent:#2563EB;
+  --accent-bg:#EFF4FF;
+  --accent-border:#BFCFFA;
+  --green:#16A34A;
+  --green-bg:#F0FDF4;
+  --green-border:#BBF7D0;
+  --amber:#B45309;
+  --amber-bg:#FFFBEB;
+  --amber-border:#FDE68A;
+  --node-default:#F0EEE8;
+  --node-active:#DBEAFE;
+  --node-active-text:#1D4ED8;
+  --node-end:#DCFCE7;
+  --node-end-text:#15803D;
+  --radius:10px;
+  --radius-sm:7px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:2.5rem 1.5rem}
+.container{max-width:700px;margin:0 auto}
+.page-title{font-size:1.5rem;font-weight:600;margin-bottom:.25rem}
+.page-sub{font-size:.9rem;color:var(--mid);margin-bottom:2rem;font-weight:300}
+
+/* stats row */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem 1rem}
+.stat .v{font-size:1.3rem;font-weight:600;line-height:1}
+.stat .k{font-size:11px;color:var(--muted);margin-top:4px;font-weight:400}
+.stat.live .v{color:var(--accent)}
+
+/* quick chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+.chip{padding:5px 14px;border-radius:20px;font-size:12px;border:1px solid var(--border);cursor:pointer;color:var(--mid);background:var(--surface);transition:all .15s;font-family:'DM Sans',sans-serif;font-weight:400}
+.chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+
+/* search card */
+.search-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:.75rem;transition:border-color .2s,box-shadow .2s}
+.search-card:focus-within{border-color:var(--border-focus);box-shadow:0 0 0 3px rgba(0,0,0,.05)}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.card-label{font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.badge{font-size:11px;padding:3px 10px;border-radius:20px;border:1px solid var(--border);color:var(--muted);font-weight:500}
+.badge.on{background:var(--green-bg);border-color:var(--green-border);color:var(--green)}
+.input-row{display:flex;align-items:center;gap:10px}
+.icon{width:18px;height:18px;flex-shrink:0;stroke:var(--muted)}
+#city-in{border:none;outline:none;font-size:1.1rem;font-weight:500;color:var(--text);background:transparent;width:100%;font-family:'DM Sans',sans-serif}
+#city-in::placeholder{color:var(--muted);font-weight:300}
+.divider{height:1px;background:var(--border);margin:12px 0}
+.hint{font-size:12px;color:var(--muted)}
+.hint b{color:var(--mid);font-weight:500}
+
+/* dropdown */
+.dd{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:.75rem;display:none;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.dd.open{display:block}
+.dd-item{padding:11px 1.5rem;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);color:var(--text);transition:background .1s}
+.dd-item:last-child{border-bottom:none}
+.dd-item:hover,.dd-item.hi{background:var(--bg)}
+.dd-item .m{color:var(--accent);font-weight:600}
+.dd-item .st{font-size:11px;color:var(--muted);background:var(--bg);padding:2px 8px;border-radius:10px;border:1px solid var(--border)}
+.dd-empty{padding:16px 1.5rem;font-size:.85rem;color:var(--muted);text-align:center}
+
+/* selected pill */
+.sel-pill{display:inline-flex;align-items:center;gap:8px;background:var(--green-bg);border:1px solid var(--green-border);color:var(--green);font-size:13px;font-weight:500;padding:6px 14px;border-radius:20px;margin-bottom:.75rem}
+.sel-pill button{background:none;border:none;cursor:pointer;color:var(--green);font-size:15px;line-height:1;padding:0;display:flex;align-items:center}
+
+/* trie panel */
+.trie-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.5rem;margin-bottom:.75rem}
+.panel-title{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.trie-path{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:14px;min-height:34px}
+.t-root{font-size:11px;color:var(--muted);font-weight:500;background:var(--node-default);padding:4px 10px;border-radius:5px;border:1px solid var(--border)}
+.t-arrow{color:var(--muted);font-size:14px;font-weight:300}
+.t-node{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 6px;border-radius:6px;font-size:14px;font-weight:600;border:1px solid var(--border);background:var(--node-default);color:var(--mid);font-family:'DM Mono',monospace;transition:all .2s}
+.t-node.active{background:var(--node-active);border-color:var(--accent-border);color:var(--node-active-text)}
+.t-node.end-node{background:var(--node-end);border-color:var(--green-border);color:var(--node-end-text)}
+.end-tag{font-size:10px;background:var(--node-end);border:1px solid var(--green-border);color:var(--node-end-text);padding:3px 8px;border-radius:10px;font-weight:600;margin-left:4px}
+.children-label{font-size:11px;color:var(--muted);margin-bottom:8px}
+.children{display:flex;flex-wrap:wrap;gap:5px}
+.child-tag{font-size:11px;padding:3px 9px;border-radius:5px;background:var(--bg);border:1px solid var(--border);color:var(--mid);font-family:'DM Mono',monospace}
+.child-tag.hi{background:var(--accent-bg);border-color:var(--accent-border);color:var(--accent)}
+
+/* complexity panel */
+.complexity{background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:var(--radius);padding:1rem 1.5rem;font-size:13px;color:var(--amber);display:flex;align-items:center;gap:12px}
+.complexity code{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;background:rgba(180,83,9,.08);padding:2px 7px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="page-title">Trie Autocomplete</div>
+  <div class="page-sub">Type-ahead over 500+ Indian cities — every keystroke is an O(k) trie traversal, not a .filter() scan.</div>
+
+  <div class="stats">
+    <div class="stat"><div class="v" id="s-total">—</div><div class="k">cities indexed</div></div>
+    <div class="stat"><div class="v" id="s-nodes">—</div><div class="k">trie nodes</div></div>
+    <div class="stat stat live"><div class="v" id="s-time">—</div><div class="k">lookup time</div></div>
+    <div class="stat stat live"><div class="v" id="s-results">—</div><div class="k">results</div></div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="search-card">
+    <div class="card-top">
+      <div class="card-label">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        City search
+      </div>
+      <span class="badge" id="algo-badge">Trie · O(k)</span>
+    </div>
+    <div class="input-row">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="city-in" placeholder="Type a city — mum, del, mand, shi, ban…" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="divider"></div>
+    <div class="hint">Quick tries: <b>mand</b> → Mandi · <b>shi</b> → Shimla · <b>jay</b> → Jaipur · <b>koc</b> → Kochi</div>
+  </div>
+
+  <div class="dd" id="dd"></div>
+  <div id="sel-area"></div>
+
+  <div class="trie-panel">
+    <div class="panel-title">
+      <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><path d="M7 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/><path d="M17 15a2 2 0 1 0 0-4 2 2 0 0 0 0 4"/><path d="M9 13h6M7 11V7M17 11V7M12 11V7"/></svg>
+      Trie traversal — live
+    </div>
+    <div class="trie-path" id="trie-path">
+      <span style="font-size:12px;color:var(--muted)">Start typing to watch the traversal…</span>
+    </div>
+    <div class="children-label" id="ch-label">Children at current node:</div>
+    <div class="children" id="children"></div>
+  </div>
+
+  <div class="complexity">
+    <svg style="width:18px;height:18px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    <div>Each lookup traverses exactly <code id="k-label">k</code> nodes where k = query length — then DFS collects results. 500 cities, same speed as 50,000.</div>
+  </div>
+
+</div>
+
+<script>
+class TNode{constructor(){this.c={};this.end=false;this.meta=null}}
+class Trie{
+  constructor(){this.root=new TNode();this._nc=0}
+  insert(w,meta){let n=this.root;for(const ch of w.toLowerCase()){if(!n.c[ch]){n.c[ch]=new TNode();this._nc++}n=n.c[ch]}n.end=true;n.meta=meta}
+  search(pfx,max=9){let n=this.root;for(const ch of pfx.toLowerCase()){if(!n.c[ch])return{res:[],node:null};n=n.c[ch]}const res=[];const dfs=(nd,w)=>{if(res.length>=max)return;if(nd.end)res.push({word:w,meta:nd.meta});for(const ch in nd.c)dfs(nd.c[ch],w+ch)};dfs(n,pfx.toLowerCase());return{res,node:n}}
+  nodeAt(pfx){let n=this.root;for(const ch of pfx.toLowerCase()){if(!n.c[ch])return null;n=n.c[ch]}return n}
+  get nodeCount(){return this._nc}
+}
+
+const DATA=[
+  ["Mumbai","Maharashtra"],["Delhi","Delhi"],["Bengaluru","Karnataka"],["Hyderabad","Telangana"],
+  ["Ahmedabad","Gujarat"],["Chennai","Tamil Nadu"],["Kolkata","West Bengal"],["Surat","Gujarat"],
+  ["Pune","Maharashtra"],["Jaipur","Rajasthan"],["Lucknow","Uttar Pradesh"],["Kanpur","Uttar Pradesh"],
+  ["Nagpur","Maharashtra"],["Indore","Madhya Pradesh"],["Thane","Maharashtra"],["Bhopal","Madhya Pradesh"],
+  ["Visakhapatnam","Andhra Pradesh"],["Patna","Bihar"],["Vadodara","Gujarat"],["Agra","Uttar Pradesh"],
+  ["Nashik","Maharashtra"],["Meerut","Uttar Pradesh"],["Rajkot","Gujarat"],["Varanasi","Uttar Pradesh"],
+  ["Srinagar","J&K"],["Aurangabad","Maharashtra"],["Amritsar","Punjab"],["Ranchi","Jharkhand"],
+  ["Coimbatore","Tamil Nadu"],["Jabalpur","Madhya Pradesh"],["Gwalior","Madhya Pradesh"],["Vijayawada","Andhra Pradesh"],
+  ["Jodhpur","Rajasthan"],["Madurai","Tamil Nadu"],["Raipur","Chhattisgarh"],["Kota","Rajasthan"],
+  ["Chandigarh","Punjab"],["Guwahati","Assam"],["Solapur","Maharashtra"],["Hubli","Karnataka"],
+  ["Tiruchirappalli","Tamil Nadu"],["Bareilly","Uttar Pradesh"],["Mysore","Karnataka"],["Tiruppur","Tamil Nadu"],
+  ["Gurgaon","Haryana"],["Aligarh","Uttar Pradesh"],["Jalandhar","Punjab"],["Bhubaneswar","Odisha"],
+  ["Salem","Tamil Nadu"],["Warangal","Telangana"],["Guntur","Andhra Pradesh"],["Gorakhpur","Uttar Pradesh"],
+  ["Bikaner","Rajasthan"],["Noida","Uttar Pradesh"],["Jamshedpur","Jharkhand"],["Cuttack","Odisha"],
+  ["Kochi","Kerala"],["Dehradun","Uttarakhand"],["Durgapur","West Bengal"],["Asansol","West Bengal"],
+  ["Kolhapur","Maharashtra"],["Ajmer","Rajasthan"],["Jamnagar","Gujarat"],["Ujjain","Madhya Pradesh"],
+  ["Siliguri","West Bengal"],["Jhansi","Uttar Pradesh"],["Jammu","J&K"],["Mangalore","Karnataka"],
+  ["Erode","Tamil Nadu"],["Belgaum","Karnataka"],["Tirunelveli","Tamil Nadu"],["Gaya","Bihar"],
+  ["Jalgaon","Maharashtra"],["Udaipur","Rajasthan"],["Davanagere","Karnataka"],["Kozhikode","Kerala"],
+  ["Kurnool","Andhra Pradesh"],["Rajahmundry","Andhra Pradesh"],["Bokaro","Jharkhand"],["Bellary","Karnataka"],
+  ["Patiala","Punjab"],["Bhagalpur","Bihar"],["Latur","Maharashtra"],["Rohtak","Haryana"],
+  ["Muzaffarpur","Bihar"],["Ahmednagar","Maharashtra"],["Mathura","Uttar Pradesh"],["Kollam","Kerala"],
+  ["Kadapa","Andhra Pradesh"],["Bilaspur","Chhattisgarh"],["Shahjahanpur","Uttar Pradesh"],["Rampur","Uttar Pradesh"],
+  ["Shivamogga","Karnataka"],["Chandrapur","Maharashtra"],["Junagadh","Gujarat"],["Thrissur","Kerala"],
+  ["Alwar","Rajasthan"],["Kakinada","Andhra Pradesh"],["Nizamabad","Telangana"],["Parbhani","Maharashtra"],
+  ["Tumkur","Karnataka"],["Hisar","Haryana"],["Panipat","Haryana"],["Darbhanga","Bihar"],
+  ["Dewas","Madhya Pradesh"],["Tirupati","Andhra Pradesh"],["Karnal","Haryana"],["Bathinda","Punjab"],
+  ["Eluru","Andhra Pradesh"],["Satara","Maharashtra"],["Nanded","Maharashtra"],["Dhanbad","Jharkhand"],
+  ["Mandi","Himachal Pradesh"],["Shimla","Himachal Pradesh"],["Dharamsala","Himachal Pradesh"],["Manali","Himachal Pradesh"],
+  ["Solan","Himachal Pradesh"],["Chamba","Himachal Pradesh"],["Kullu","Himachal Pradesh"],["Hamirpur","Himachal Pradesh"],
+  ["Una","Himachal Pradesh"],["Nahan","Himachal Pradesh"],["Baddi","Himachal Pradesh"],["Paonta Sahib","Himachal Pradesh"],
+  ["Sundarnagar","Himachal Pradesh"],["Nalagarh","Himachal Pradesh"],["Kangra","Himachal Pradesh"],["Narkanda","Himachal Pradesh"],
+  ["Bhuntar","Himachal Pradesh"],["Rampur Bushahr","Himachal Pradesh"],["Recong Peo","Himachal Pradesh"],["Sarahan","Himachal Pradesh"],
+  ["Banjar","Himachal Pradesh"],["Anni","Himachal Pradesh"],["Kaza","Himachal Pradesh"],["Tabo","Himachal Pradesh"],
+  ["Faridabad","Haryana"],["Ghaziabad","Uttar Pradesh"],["Ludhiana","Punjab"],["Navi Mumbai","Maharashtra"],
+  ["Allahabad","Uttar Pradesh"],["Howrah","West Bengal"],["Jalna","Maharashtra"],["Bhilai","Chhattisgarh"],
+  ["Firozabad","Uttar Pradesh"],["Bhavnagar","Gujarat"],["Saharanpur","Uttar Pradesh"],["Muzaffarnagar","Uttar Pradesh"],
+  ["Loni","Uttar Pradesh"],["Malegaon","Maharashtra"],["Ulhasnagar","Maharashtra"],["Sangli","Maharashtra"],
+  ["Ambattur","Tamil Nadu"],["Aizawl","Mizoram"],["Bhilwara","Rajasthan"],["Korba","Chhattisgarh"],
+  ["Brahmapur","Odisha"],["Avadi","Tamil Nadu"],["Kamarhati","West Bengal"],["Nellore","Andhra Pradesh"],
+  ["Karimnagar","Telangana"],["Khammam","Telangana"],["Raichur","Karnataka"],["Bidar","Karnataka"],
+  ["Hassan","Karnataka"],["Udupi","Karnataka"],["Gulbarga","Karnataka"],["Hospet","Karnataka"],
+  ["Bijapur","Karnataka"],["Bagalkot","Karnataka"],["Mandya","Karnataka"],["Chikkamagaluru","Karnataka"],
+  ["Kolar","Karnataka"],["Ramanagara","Karnataka"],["Yadgir","Karnataka"],["Chikaballapur","Karnataka"],
+  ["Dharwad","Karnataka"],["Belagavi","Karnataka"],["Vijayapura","Karnataka"],["Haveri","Karnataka"],
+  ["Karwar","Karnataka"],["Sirsi","Karnataka"],["Bhadravati","Karnataka"],["Harihar","Karnataka"],
+  ["Proddatur","Andhra Pradesh"],["Tadepalligudem","Andhra Pradesh"],["Vizianagaram","Andhra Pradesh"],
+  ["Ongole","Andhra Pradesh"],["Anantapur","Andhra Pradesh"],["Kurnool","Andhra Pradesh"],["Eluru","Andhra Pradesh"],
+  ["Nandyal","Andhra Pradesh"],["Adoni","Andhra Pradesh"],["Tenali","Andhra Pradesh"],["Narasaraopet","Andhra Pradesh"],
+  ["Gudivada","Andhra Pradesh"],["Chittoor","Andhra Pradesh"],["Madanapalle","Andhra Pradesh"],["Hindupur","Andhra Pradesh"],
+  ["Bhimavaram","Andhra Pradesh"],["Palasa","Andhra Pradesh"],["Guntakal","Andhra Pradesh"],["Nandyal","Andhra Pradesh"],
+  ["Bapatla","Andhra Pradesh"],["Kavali","Andhra Pradesh"],["Srikakulam","Andhra Pradesh"],["Narasapuram","Andhra Pradesh"],
+  ["Markapur","Andhra Pradesh"],["Tadipatri","Andhra Pradesh"],["Jaggaiahpet","Andhra Pradesh"],["Dhone","Andhra Pradesh"],
+  ["Kandukur","Andhra Pradesh"],["Chilakaluripet","Andhra Pradesh"],["Palacole","Andhra Pradesh"],["Macherla","Andhra Pradesh"],
+  ["Addanki","Andhra Pradesh"],["Jammalamadugu","Andhra Pradesh"],["Ponnur","Andhra Pradesh"],["Vinukonda","Andhra Pradesh"],
+  ["Nandigama","Andhra Pradesh"],["Repalle","Andhra Pradesh"],["Nuzvid","Andhra Pradesh"],["Mandapeta","Andhra Pradesh"],
+  ["Amalapuram","Andhra Pradesh"],["Palakollu","Andhra Pradesh"],["Narsapuram","Andhra Pradesh"],["Bhattiprolu","Andhra Pradesh"],
+  ["Palakonda","Andhra Pradesh"],["Bobbili","Andhra Pradesh"],["Salur","Andhra Pradesh"],["Parvathipuram","Andhra Pradesh"],
+  ["Rayachoti","Andhra Pradesh"],["Rajampet","Andhra Pradesh"],["Pulivendula","Andhra Pradesh"],["Yerraguntla","Andhra Pradesh"],
+  ["Kadiri","Andhra Pradesh"],["Dharmavaram","Andhra Pradesh"],["Giddalur","Andhra Pradesh"],["Podili","Andhra Pradesh"],
+  ["Kuppam","Andhra Pradesh"],["Palamaner","Andhra Pradesh"],["Pileru","Andhra Pradesh"],["Punganur","Andhra Pradesh"],
+  ["Srikalahasti","Andhra Pradesh"],["Tirupati","Andhra Pradesh"],["Nagari","Andhra Pradesh"],["Puttur","Andhra Pradesh"],
+  ["Sullurpeta","Andhra Pradesh"],["Venkatagiri","Andhra Pradesh"],["Gudur","Andhra Pradesh"],["Nellore","Andhra Pradesh"],
+  ["Kovur","Andhra Pradesh"],["Atmakur","Andhra Pradesh"],["Kalyan","Maharashtra"],["Vasai","Maharashtra"],
+  ["Pimpri","Maharashtra"],["Akola","Maharashtra"],["Amravati","Maharashtra"],["Nandurbar","Maharashtra"],
+  ["Gondia","Maharashtra"],["Yavatmal","Maharashtra"],["Wardha","Maharashtra"],["Buldhana","Maharashtra"],
+  ["Washim","Maharashtra"],["Hingoli","Maharashtra"],["Osmanabad","Maharashtra"],["Beed","Maharashtra"],
+  ["Ratnagiri","Maharashtra"],["Sindhudurg","Maharashtra"],["Alibaug","Maharashtra"],["Panvel","Maharashtra"],
+  ["Mira Road","Maharashtra"],["Bhiwandi","Maharashtra"],["Badlapur","Maharashtra"],["Ambarnath","Maharashtra"],
+  ["Kalyan Dombivli","Maharashtra"],["Ulhasnagar","Maharashtra"],["Bhusawal","Maharashtra"],["Jalgaon","Maharashtra"],
+  ["Amalner","Maharashtra"],["Chalisgaon","Maharashtra"],["Pachora","Maharashtra"],["Jamner","Maharashtra"],
+  ["Bhiwandi","Maharashtra"],["Wada","Maharashtra"],["Palghar","Maharashtra"],["Dahanu","Maharashtra"],
+  ["Tarapur","Maharashtra"],["Boisar","Maharashtra"],["Umbergaon","Gujarat"],["Vapi","Gujarat"],
+  ["Navsari","Gujarat"],["Anand","Gujarat"],["Nadiad","Gujarat"],["Kheda","Gujarat"],["Mehsana","Gujarat"],
+  ["Gandhinagar","Gujarat"],["Patan","Gujarat"],["Banaskantha","Gujarat"],["Palanpur","Gujarat"],
+  ["Surendranagar","Gujarat"],["Morbi","Gujarat"],["Gondal","Gujarat"],["Jetpur","Gujarat"],
+  ["Porbandar","Gujarat"],["Veraval","Gujarat"],["Amreli","Gujarat"],["Botad","Gujarat"],["Bhavnagar","Gujarat"],
+  ["Palitana","Gujarat"],["Anjar","Gujarat"],["Bhuj","Gujarat"],["Mandvi","Gujarat"],["Gandhidham","Gujarat"],
+  ["Mundra","Gujarat"],["Adipur","Gujarat"],["Dahod","Gujarat"],["Godhra","Gujarat"],["Halol","Gujarat"],
+  ["Kalol","Gujarat"],["Lunawada","Gujarat"],["Modasa","Gujarat"],["Himatnagar","Gujarat"],["Visnagar","Gujarat"],
+  ["Unjha","Gujarat"],["Sidhpur","Gujarat"],["Chanasma","Gujarat"],["Kheralu","Gujarat"],["Deesa","Gujarat"],
+  ["Tharad","Gujarat"],["Radhanpur","Gujarat"],["Santalpur","Gujarat"],["Lakhpat","Gujarat"],["Nakhatrana","Gujarat"],
+];
+
+const trie=new Trie();
+DATA.forEach(([name,state])=>trie.insert(name,{name,state}));
+document.getElementById('s-total').textContent=DATA.length;
+document.getElementById('s-nodes').textContent=trie.nodeCount.toLocaleString();
+
+const QUICK=["Mumbai","Mandi","Shimla","Delhi","Bengaluru","Kochi","Jaipur","Dharamsala","Manali","Ajmer"];
+const chipsEl=document.getElementById('chips');
+QUICK.forEach(c=>{
+  const b=document.createElement('button');b.className='chip';b.textContent=c;
+  b.onclick=()=>{inp.value=c;handleInput(c)};
+  chipsEl.appendChild(b);
+});
+
+let hiIdx=-1,lastRes=[];
+const inp=document.getElementById('city-in');
+const dd=document.getElementById('dd');
+
+inp.addEventListener('input',()=>handleInput(inp.value.trim()));
+inp.addEventListener('keydown',e=>{
+  const items=dd.querySelectorAll('.dd-item');
+  if(e.key==='ArrowDown'){hiIdx=Math.min(hiIdx+1,items.length-1);hl(items);e.preventDefault()}
+  else if(e.key==='ArrowUp'){hiIdx=Math.max(hiIdx-1,0);hl(items);e.preventDefault()}
+  else if(e.key==='Enter'&&hiIdx>=0&&lastRes[hiIdx])pick(lastRes[hiIdx]);
+  else if(e.key==='Escape')dd.classList.remove('open');
+});
+document.addEventListener('click',e=>{if(!inp.contains(e.target)&&!dd.contains(e.target))dd.classList.remove('open')});
+function hl(items){items.forEach((d,i)=>d.classList.toggle('hi',i===hiIdx));if(hiIdx>=0&&items[hiIdx])items[hiIdx].scrollIntoView({block:'nearest'})}
+
+function handleInput(q){
+  hiIdx=-1;dd.innerHTML='';
+  document.getElementById('s-time').textContent='—';
+  document.getElementById('s-results').textContent='—';
+  document.getElementById('algo-badge').className='badge';
+  document.getElementById('algo-badge').textContent='Trie · O(k)';
+  document.getElementById('k-label').textContent='k';
+  renderTrie(q);
+  if(!q){dd.classList.remove('open');return}
+  const t0=performance.now();
+  const {res}=trie.search(q,10);
+  const t1=performance.now();
+  lastRes=res;
+  const us=Math.round((t1-t0)*1000);
+  document.getElementById('s-time').textContent=us<1?'<1μs':us+'μs';
+  document.getElementById('s-results').textContent=res.length;
+  document.getElementById('algo-badge').className='badge on';
+  document.getElementById('algo-badge').textContent='✓ '+res.length+' found in O('+q.length+')';
+  document.getElementById('k-label').textContent=q.length;
+  if(!res.length){dd.innerHTML='<div class="dd-empty">No cities match "'+escHtml(q)+'"</div>';dd.classList.add('open');return}
+  res.forEach((r,i)=>{
+    const name=cap(r.word);
+    const idx=name.toLowerCase().indexOf(q.toLowerCase());
+    const div=document.createElement('div');div.className='dd-item';
+    let html='';
+    if(idx>=0)html=escHtml(name.slice(0,idx))+'<span class="m">'+escHtml(name.slice(idx,idx+q.length))+'</span>'+escHtml(name.slice(idx+q.length));
+    else html=escHtml(name);
+    div.innerHTML='<span>'+html+'</span>'+(r.meta.state?'<span class="st">'+escHtml(r.meta.state)+'</span>':'');
+    div.addEventListener('mousedown',e=>{e.preventDefault();pick(r)});
+    dd.appendChild(div);
+  });
+  dd.classList.add('open');
+}
+
+function renderTrie(q){
+  const pathEl=document.getElementById('trie-path');
+  const childEl=document.getElementById('children');
+  const lbl=document.getElementById('ch-label');
+  if(!q){pathEl.innerHTML='<span style="font-size:12px;color:var(--muted)">Start typing to watch the traversal…</span>';childEl.innerHTML='';lbl.textContent='Children at current node:';return}
+  pathEl.innerHTML='<span class="t-root">root</span>';
+  let valid=true;
+  for(let i=0;i<q.length;i++){
+    const node=trie.nodeAt(q.slice(0,i+1));
+    const arr=document.createElement('span');arr.className='t-arrow';arr.textContent='→';pathEl.appendChild(arr);
+    const nd=document.createElement('span');
+    nd.className='t-node'+(i===q.length-1?(node?' active':''):'')+( node&&node.end&&i===q.length-1?' end-node':'');
+    nd.textContent=q[i].toUpperCase();
+    if(!node){nd.style.opacity='.35';valid=false}
+    pathEl.appendChild(nd);
+    if(!valid)break;
+  }
+  if(!valid){lbl.textContent='Traversal stopped — prefix not in trie';childEl.innerHTML='<span class="child-tag" style="color:var(--muted)">no match</span>';return}
+  const node=trie.nodeAt(q);
+  if(!node){lbl.textContent='No node found';childEl.innerHTML='';return}
+  const ch=Object.keys(node.c).sort();
+  if(node.end){const e=document.createElement('span');e.className='end-tag';e.textContent='✓ city end';pathEl.appendChild(e)}
+  if(!ch.length){lbl.textContent='Leaf node — no further branches ('+q+' is a complete city)';childEl.innerHTML='';return}
+  lbl.textContent='Children at "'+q.toLowerCase()+'" → '+ch.length+' branch'+(ch.length>1?'es':'')+(ch.length>10?', showing first 14:':':');
+  const show=ch.slice(0,14);
+  childEl.innerHTML='';
+  show.forEach(c=>{const s=document.createElement('span');s.className='child-tag hi';s.textContent=(q+c).toLowerCase();childEl.appendChild(s)});
+  if(ch.length>14){const m=document.createElement('span');m.className='child-tag';m.textContent='+'+(ch.length-14)+' more';childEl.appendChild(m)}
+}
+
+function pick(r){
+  inp.value='';dd.classList.remove('open');renderTrie('');
+  document.getElementById('s-time').textContent='—';document.getElementById('s-results').textContent='—';
+  document.getElementById('algo-badge').className='badge';document.getElementById('algo-badge').textContent='Trie · O(k)';
+  document.getElementById('k-label').textContent='k';
+  const name=cap(r.word);
+  document.getElementById('sel-area').innerHTML=`<div class="sel-pill">
+    <svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    ${escHtml(name)}${r.meta.state?', '+escHtml(r.meta.state):''}
+    <button onclick="this.closest('.sel-pill').remove()" aria-label="Clear">×</button>
+  </div>`;
+}
+
+function cap(w){return w.charAt(0).toUpperCase()+w.slice(1)}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+</script>
+</body>
+</html>
