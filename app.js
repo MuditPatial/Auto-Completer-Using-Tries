@@ -134,11 +134,12 @@ const DATASETS = {
   cities: {
     id         : 'cities',
     label      : 'Cities',
+    plural     : 'cities',
     emoji      : '',
     file       : 'data/cities.txt',
-    heroSub    : 'Lightning-fast autocomplete over 12,000+ world cities powered by a Trie. Watch every keystroke traverse the tree in real time.',
+    heroSub    : 'Lightning-fast autocomplete over 33,000+ world cities powered by a Trie. Watch every keystroke traverse the tree in real time.',
     placeholder: 'Search a city… try Lon, Tok, New, Mum',
-    extraStat  : { value: '200+', label: 'countries covered' },
+    extraStat  : { value: '200+', label: 'countries' },
     categories : [
       { label: 'All World',         key: 'all',            emoji: '', filterFn: () => true },
       { label: 'United States',     key: 'us',             emoji: '', filterFn: i => i.subtitle.toLowerCase().endsWith('united states') },
@@ -164,11 +165,12 @@ const DATASETS = {
   movies: {
     id         : 'movies',
     label      : 'Movies',
+    plural     : 'movies',
     emoji      : '',
     file       : 'data/movies.txt',
-    heroSub    : 'Search 12,000+ movies from classic cinema to modern titles. Every keystroke runs an O(k) Trie lookup — same speed on 10 or 10,000 titles.',
+    heroSub    : 'Search 36,000+ movies from classic cinema to modern titles. Every keystroke runs an O(k) Trie lookup — same speed on 10 or 10,000 titles.',
     placeholder: 'Search a movie… try frank, alic, great, wond',
-    extraStat  : { value: '15+', label: 'genres covered' },
+    extraStat  : { value: '15+', label: 'genres' },
     categories : [
       { label: 'All Movies', key: 'all',       emoji: '', filterFn: () => true },
       { label: 'Drama',         key: 'drama',      emoji: '', filterFn: i => i.subtitle.startsWith('Drama') },
@@ -328,7 +330,7 @@ function applyDataset(dsKey) {
 
   // Hero text
   dom.heroSub.textContent          = ds.heroSub;
-  dom.hLabelItems.textContent      = ds.label.toLowerCase() + 's';
+  dom.hLabelItems.textContent      = ds.plural || (ds.label.toLowerCase() + 's');
   dom.hLabelExtra.textContent      = ds.extraStat.value;
   dom.hLabelExtraTxt.textContent   = ds.extraStat.label;
   dom.hCities.textContent          = state.allData[dsKey].length;
@@ -337,7 +339,7 @@ function applyDataset(dsKey) {
   // Metric boxes
   dom.sTotal.textContent           = state.allData[dsKey].length;
   dom.sNodes.textContent           = state.tries[dsKey].nodeCount.toLocaleString();
-  dom.sLabelTotal.textContent      = ds.label + 's indexed';
+  dom.sLabelTotal.textContent      = (ds.plural ? capitalize(ds.plural) : (ds.label + 's')) + ' indexed';
   dom.sTime.textContent            = '—';
   dom.sResults.textContent         = '—';
 
@@ -495,7 +497,7 @@ function renderDropdown(query, results) {
   if (!results.length) {
     dom.dropdown.innerHTML = `
       <div class="dd-empty">
-        No ${ds.label.toLowerCase()}s match "<strong>${escHtml(query)}</strong>"
+        No ${ds.plural || (ds.label.toLowerCase() + 's')} match "<strong>${escHtml(query)}</strong>"
         <br/>
         <small style="font-size:.75rem;color:var(--text-muted)">
           Try a different spelling or switch category
