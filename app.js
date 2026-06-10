@@ -134,85 +134,83 @@ const DATASETS = {
   cities: {
     id         : 'cities',
     label      : 'Cities',
-    emoji      : '🏙️',
+    emoji      : '',
     file       : 'data/cities.txt',
-    heroSub    : 'Lightning-fast autocomplete over 500+ Indian cities powered by a Trie. Watch every keystroke traverse the tree in real time.',
-    placeholder: 'Search a city… try mum, del, shi, koc',
-    extraStat  : { value: '29', label: 'states covered' },
+    heroSub    : 'Lightning-fast autocomplete over 12,000+ world cities powered by a Trie. Watch every keystroke traverse the tree in real time.',
+    placeholder: 'Search a city… try Lon, Tok, New, Mum',
+    extraStat  : { value: '200+', label: 'countries covered' },
     categories : [
-      { label: '🌏 All India',   key: 'all',              emoji: '🌏', filterFn: () => true },
-      { label: 'Maharashtra',    key: 'maharashtra',       emoji: '🏙️', filterFn: i => i.subtitle.toLowerCase() === 'maharashtra' },
-      { label: 'Karnataka',      key: 'karnataka',         emoji: '🌿', filterFn: i => i.subtitle.toLowerCase() === 'karnataka' },
-      { label: 'Himachal',       key: 'himachal pradesh',  emoji: '🏔️', filterFn: i => i.subtitle.toLowerCase() === 'himachal pradesh' },
-      { label: 'Kerala',         key: 'kerala',            emoji: '🌴', filterFn: i => i.subtitle.toLowerCase() === 'kerala' },
-      { label: 'Gujarat',        key: 'gujarat',           emoji: '💎', filterFn: i => i.subtitle.toLowerCase() === 'gujarat' },
+      { label: 'All World',         key: 'all',            emoji: '', filterFn: () => true },
+      { label: 'United States',     key: 'us',             emoji: '', filterFn: i => i.subtitle.toLowerCase().endsWith('united states') },
+      { label: 'India',             key: 'in',             emoji: '', filterFn: i => i.subtitle.toLowerCase().endsWith('india') },
+      { label: 'United Kingdom',    key: 'uk',             emoji: '', filterFn: i => i.subtitle.toLowerCase().endsWith('united kingdom') },
+      { label: 'Japan',             key: 'jp',             emoji: '', filterFn: i => i.subtitle.toLowerCase().endsWith('japan') },
+      { label: 'Brazil',            key: 'br',             emoji: '', filterFn: i => i.subtitle.toLowerCase().endsWith('brazil') },
     ],
     chips: [
-      { label: '🏙️ Mumbai',    query: 'mum' },
-      { label: '🏔️ Manali',    query: 'man' },
-      { label: '❄️ Shimla',     query: 'shi' },
-      { label: '🌊 Kochi',      query: 'koc' },
-      { label: '🎡 Jaipur',     query: 'jai' },
-      { label: '🕌 Delhi',      query: 'del' },
-      { label: '🌿 Dharamsala', query: 'dha' },
-      { label: '🏖️ Goa',        query: 'pan' },
+      { label: 'London',    query: 'lon' },
+      { label: 'Tokyo',     query: 'tok' },
+      { label: 'New York',  query: 'new y' },
+      { label: 'Paris',     query: 'par' },
+      { label: 'Mumbai',    query: 'mum' },
+      { label: 'Madrid',    query: 'mad' },
+      { label: 'Sydney',    query: 'syd' },
+      { label: 'Toronto',   query: 'tor' },
     ],
-    itemIcon: item => STATE_ICONS[item.subtitle] || '📍',
+    itemIcon: item => getCountryFlag(item.subtitle),
     itemSub : item => item.subtitle,
   },
 
   movies: {
     id         : 'movies',
     label      : 'Movies',
-    emoji      : '🎬',
+    emoji      : '',
     file       : 'data/movies.txt',
-    heroSub    : 'Search 250+ movies from Bollywood, Hollywood, and more. Every keystroke runs an O(k) Trie lookup — same speed on 10 or 10,000 titles.',
-    placeholder: 'Search a movie… try dark, inc, dan, zin',
-    extraStat  : { value: '8', label: 'genres covered' },
+    heroSub    : 'Search 12,000+ movies from classic cinema to modern titles. Every keystroke runs an O(k) Trie lookup — same speed on 10 or 10,000 titles.',
+    placeholder: 'Search a movie… try frank, alic, great, wond',
+    extraStat  : { value: '15+', label: 'genres covered' },
     categories : [
-      { label: '🎬 All Movies', key: 'all',       emoji: '🎬', filterFn: () => true },
-      { label: 'Bollywood',     key: 'bollywood',  emoji: '🇮🇳', filterFn: i => i.subtitle.startsWith('Bollywood') },
-      { label: 'Action',        key: 'action',     emoji: '💥', filterFn: i => i.subtitle.startsWith('Action') },
-      { label: 'Drama',         key: 'drama',      emoji: '🎭', filterFn: i => i.subtitle.startsWith('Drama') },
-      { label: 'Sci-Fi',        key: 'sci-fi',     emoji: '🚀', filterFn: i => i.subtitle.startsWith('Sci-Fi') },
-      { label: 'Thriller',      key: 'thriller',   emoji: '🔪', filterFn: i => i.subtitle.startsWith('Thriller') },
-      { label: 'Horror',        key: 'horror',     emoji: '👻', filterFn: i => i.subtitle.startsWith('Horror') },
-      { label: 'Animation',     key: 'animation',  emoji: '🎨', filterFn: i => i.subtitle.startsWith('Animation') },
-      { label: 'Comedy',        key: 'comedy',     emoji: '😂', filterFn: i => i.subtitle.startsWith('Comedy') },
-      { label: 'Romance',       key: 'romance',    emoji: '💕', filterFn: i => i.subtitle.startsWith('Romance') },
+      { label: 'All Movies', key: 'all',       emoji: '', filterFn: () => true },
+      { label: 'Drama',         key: 'drama',      emoji: '', filterFn: i => i.subtitle.startsWith('Drama') },
+      { label: 'Comedy',        key: 'comedy',     emoji: '', filterFn: i => i.subtitle.startsWith('Comedy') },
+      { label: 'Action',        key: 'action',     emoji: '', filterFn: i => i.subtitle.startsWith('Action') },
+      { label: 'Silent',        key: 'silent',     emoji: '', filterFn: i => i.subtitle.startsWith('Silent') },
+      { label: 'Western',       key: 'western',    emoji: '', filterFn: i => i.subtitle.startsWith('Western') },
+      { label: 'Horror',        key: 'horror',     emoji: '', filterFn: i => i.subtitle.startsWith('Horror') },
     ],
     chips: [
-      { label: '🦇 Dark Knight',   query: 'dark' },
-      { label: '🌀 Inception',     query: 'inc'  },
-      { label: '🇮🇳 Dangal',       query: 'dan'  },
-      { label: '🌌 Interstellar',  query: 'inte' },
-      { label: '🕷️ Spider-Man',    query: 'spid' },
-      { label: '🏆 3 Idiots',      query: '3'    },
-      { label: '🚀 Star Wars',     query: 'star' },
-      { label: '🐟 Finding',       query: 'find' },
+      { label: 'Frankenstein',     query: 'frank' },
+      { label: 'Alice in W.',       query: 'alic' },
+      { label: 'Great Train Rob.',  query: 'great train' },
+      { label: 'Wizard of Oz',      query: 'wond' },
+      { label: 'Antony & Cleo.',    query: 'anto' },
+      { label: 'Snow White',       query: 'snow' },
     ],
-    itemIcon: item => GENRE_ICONS[item.subtitle.split(' · ')[0]] || '🎬',
+    itemIcon: item => GENRE_ICONS[item.subtitle.split(' · ')[0]] || '',
     itemSub : item => item.subtitle,
   },
 };
 
-/* ── State icon map ─────────────────────────────────────────── */
-const STATE_ICONS = {
-  'Maharashtra':'🏙️','Karnataka':'🌿','Delhi':'🕌','Tamil Nadu':'🎭',
-  'Kerala':'🌴','Rajasthan':'🏜️','Goa':'🏖️','Himachal Pradesh':'🏔️',
-  'Uttarakhand':'❄️','West Bengal':'🎨','Gujarat':'💎','Punjab':'🌾',
-  'Uttar Pradesh':'🕌','Andhra Pradesh':'🌊','Telangana':'🏛️',
-  'Madhya Pradesh':'🌳','Chhattisgarh':'🌲','Odisha':'⛪','Bihar':'🏺',
-  'Jharkhand':'⛰️','Assam':'🍃','Haryana':'🌻','J&K':'❄️',
-  'Meghalaya':'☁️','Manipur':'🌸','Nagaland':'🏞️','Mizoram':'🌄',
-  'Tripura':'🌺','Arunachal Pradesh':'🏔️','Sikkim':'🗻','Puducherry':'🏛️',
-};
+/* ── Country flag helper ────────────────────────────────────── */
+function getCountryFlag(subtitle) {
+  return '';
+}
 
 /* ── Genre icon map ─────────────────────────────────────────── */
 const GENRE_ICONS = {
-  'Bollywood':'🇮🇳','Action':'💥','Drama':'🎭','Sci-Fi':'🚀',
-  'Thriller':'🔪','Horror':'👻','Animation':'🎨','Comedy':'😂',
-  'Romance':'💕',
+  'Action': '',
+  'Drama': '',
+  'Sci-Fi': '',
+  'Thriller': '',
+  'Horror': '',
+  'Animation': '',
+  'Comedy': '',
+  'Romance': '',
+  'Silent': '',
+  'Documentary': '',
+  'Western': '',
+  'Short': '',
+  'Adventure': '',
 };
 
 /* ================================================================
@@ -497,7 +495,6 @@ function renderDropdown(query, results) {
   if (!results.length) {
     dom.dropdown.innerHTML = `
       <div class="dd-empty">
-        <div class="dd-empty-icon">🔍</div>
         No ${ds.label.toLowerCase()}s match "<strong>${escHtml(query)}</strong>"
         <br/>
         <small style="font-size:.75rem;color:var(--text-muted)">
@@ -661,12 +658,12 @@ function renderSelected() {
   state.selected.forEach((result, index) => {
     const name = capitalize(result.word);
     const ds   = DATASETS[result.dataset];
-    const icon = ds ? ds.itemIcon(result.meta) : '📍';
+    const icon = ds ? ds.itemIcon(result.meta) : '';
     const sub  = ds ? ds.itemSub(result.meta) : '';
 
     const tag = document.createElement('div');
     tag.className = 'sel-tag';
-    tag.innerHTML = `${icon} ${escHtml(name)}
+    tag.innerHTML = `${icon ? icon + ' ' : ''}${escHtml(name)}
       <span style="font-size:.72rem;opacity:.7;font-weight:400">${escHtml(sub)}</span>
       <button class="sel-tag-remove" title="Remove">×</button>`;
 
@@ -681,7 +678,7 @@ function renderSelected() {
 
 /* ================================================================
    14. HISTORY MANAGER
-================================================================ */
+   ================================================================ */
 
 function initHistoryListeners() {
   dom.clearHistBtn.addEventListener('click', () => { state.history = []; renderHistory(); });
@@ -704,14 +701,13 @@ function renderHistory() {
     const name = capitalize(result.word);
     const ds   = DATASETS[result.dataset];
     const sub  = ds ? ds.itemSub(result.meta) : '';
-    const dsLabel = result.dataset === 'movies' ? '🎬' : '🏙️';
+    const dsLabel = result.dataset === 'movies' ? 'Movie' : 'City';
 
     const item = document.createElement('div');
     item.className = 'hist-item';
     item.innerHTML = `
-      <span class="hist-icon">🕐</span>
       <span class="hist-item-text">${escHtml(name)}</span>
-      <span class="hist-state">${dsLabel} ${escHtml(sub)}</span>
+      <span class="hist-state">${dsLabel} · ${escHtml(sub)}</span>
       <button class="hist-del" title="Remove">✕</button>`;
 
     item.addEventListener('click', e => {
